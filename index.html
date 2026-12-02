@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low-Code Integration Frameworks for ERP Systems | Literature Review Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --slate-900:#0f172a;--slate-800:#1e293b;--slate-700:#334155;--slate-500:#64748b;--slate-300:#cbd5e1;--slate-200:#e2e8f0;--slate-100:#f1f5f9;--slate-50:#f8fafc;
+    --indigo-700:#4338ca;--indigo-600:#4f46e5;--indigo-100:#e0e7ff;--indigo-50:#eef2ff;
+    --emerald-700:#047857;--emerald-600:#059669;--emerald-100:#d1fae5;--emerald-50:#ecfdf5;
+    --amber-600:#d97706;--rose-600:#e11d48;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--slate-50);color:var(--slate-800);line-height:1.6}
+  a{color:var(--indigo-600)}
+  header{background:linear-gradient(135deg,var(--slate-900),var(--indigo-700));color:#fff;padding:48px 24px 40px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header .wrap{padding:0}
+  .eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo-100);font-weight:600}
+  h1{font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.2;margin:8px 0 12px}
+  .rq{background:rgba(255,255,255,.1);border-left:4px solid var(--emerald-600);padding:12px 16px;border-radius:6px;max-width:860px;font-size:1rem}
+  .meta{margin-top:14px;font-size:.88rem;color:var(--slate-300)}
+  main{padding:32px 0 56px}
+  section{margin-bottom:40px}
+  h2{font-size:1.35rem;color:var(--slate-900);margin-bottom:6px}
+  .sub{color:var(--slate-500);font-size:.92rem;margin-bottom:18px}
+  .card{background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .kpi .num{font-size:2rem;font-weight:700;color:var(--indigo-700);line-height:1.1}
+  .kpi.final .num{color:var(--emerald-700)}
+  .kpi .lbl{font-size:.85rem;color:var(--slate-700);font-weight:600;margin-top:4px}
+  .kpi .det{font-size:.78rem;color:var(--slate-500)}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .chart-box{position:relative;height:280px}
+  .card h3{font-size:1rem;color:var(--slate-900);margin-bottom:10px}
+  .note{font-size:.78rem;color:var(--slate-500);margin-top:8px}
+  .consensus{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:10px 0 6px}
+  .consensus span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;font-weight:600}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .controls input,.controls select{padding:9px 12px;border:1px solid var(--slate-300);border-radius:8px;font-size:.92rem;background:#fff;color:var(--slate-800)}
+  .controls input{flex:1;min-width:220px}
+  .controls input:focus,.controls select:focus{outline:2px solid var(--indigo-600);outline-offset:1px}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;background:#fff}
+  th{background:var(--slate-100);text-align:left;padding:10px 12px;color:var(--slate-700);font-weight:600;border-bottom:2px solid var(--slate-200);white-space:nowrap}
+  td{padding:12px;border-bottom:1px solid var(--slate-200);vertical-align:top}
+  tr:hover td{background:var(--indigo-50)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:600;white-space:nowrap}
+  .b-design{background:var(--indigo-100);color:var(--indigo-700)}
+  .b-case{background:var(--emerald-100);color:var(--emerald-700)}
+  .b-exp{background:#fef3c7;color:#92400e}
+  .doi{font-size:.8rem;white-space:nowrap}
+  .empty{text-align:center;color:var(--slate-500);padding:20px;display:none}
+  .synth p{font-size:1rem;color:var(--slate-800)}
+  .gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+  .gap{border-top:4px solid var(--emerald-600)}
+  .gap .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--emerald-700);font-weight:700}
+  .gap h4{font-size:.98rem;margin:4px 0 6px;color:var(--slate-900)}
+  .gap p{font-size:.86rem;color:var(--slate-700)}
+  .gap .src{font-size:.78rem;color:var(--slate-500);margin-top:8px}
+  details{margin-top:18px}
+  summary{cursor:pointer;font-weight:600;color:var(--indigo-700);padding:10px 0}
+  .bib li{margin:0 0 10px 0;padding-left:2em;text-indent:-2em;list-style:none;font-size:.9rem}
+  footer{background:var(--slate-900);color:var(--slate-300);font-size:.82rem;padding:24px 0;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Business Informatics · AI-Assisted Literature Review</div>
+    <h1>Low-Code Integration Frameworks for ERP Systems: A Literature Review</h1>
+    <div class="rq"><strong>Research question:</strong> How do low-code platforms support the customization and integration of ERP and enterprise systems, and which technical and organizational factors limit their adoption?</div>
+    <div class="meta">Eren Kiyan · Riga Technical University · Supervisor: Doc. Ilze Birzniece · December 2026</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="prisma-h">
+    <h2 id="prisma-h">Search strategy &amp; PRISMA flow</h2>
+    <p class="sub">Databases: Scopus and Web of Science Core Collection (selected via SearchSmart). Search date: 2 December 2026.<br>
+    Query (Scopus): <code>TITLE-ABS-KEY(("low-code" OR "low code" OR "no-code" OR "LCDP" OR "citizen developer*") AND ("ERP" OR "enterprise resource planning" OR "enterprise system*" OR "SAP" OR "Dynamics 365" OR "Odoo" OR "Oracle APEX"))</code>, filtered to articles, conference papers and book chapters; equivalent <code>TS=</code> query in WoS.</p>
+    <div class="kpis">
+      <div class="card kpi"><div class="num">72</div><div class="lbl">Records identified</div><div class="det">Scopus 56 · WoS 16</div></div>
+      <div class="card kpi"><div class="num">57</div><div class="lbl">After deduplication</div><div class="det">15 duplicates merged in Zotero</div></div>
+      <div class="card kpi"><div class="num">47</div><div class="lbl">Screened in Elicit</div><div class="det">10 excluded at title/abstract screening</div></div>
+      <div class="card kpi"><div class="num">14</div><div class="lbl">Eligible (ERP-relevant)</div><div class="det">15 flagged by Elicit, 1 retracted removed</div></div>
+      <div class="card kpi final"><div class="num">5</div><div class="lbl">Full texts analysed</div><div class="det">NotebookLM synthesis · +2 added via ResearchRabbit</div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="charts-h">
+    <h2 id="charts-h">Evidence overview</h2>
+    <p class="sub">Publication trend of the deduplicated dataset (n = 57), methods of the analysed full texts (n = 5), and the PRISMA funnel.</p>
+    <div class="grid3">
+      <div class="card"><h3>Publications by year (n = 57)</h3><div class="chart-box"><canvas id="yearChart" aria-label="Bar chart of publications by year"></canvas></div><p class="note">2027 = online-first records with a 2027 volume year.</p></div>
+      <div class="card"><h3>Research methods of analysed studies (n = 5)</h3><div class="chart-box"><canvas id="methodChart" aria-label="Doughnut chart of research methods"></canvas></div></div>
+      <div class="card"><h3>PRISMA funnel</h3><div class="chart-box"><canvas id="funnelChart" aria-label="Horizontal bar chart of PRISMA stages"></canvas></div></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Consensus Meter</h3>
+      <p style="font-size:.9rem">“Do low-code development platforms improve the speed and flexibility of ERP system customization and integration?” (Consensus Pro, N = 7 papers)</p>
+      <div class="consensus" role="img" aria-label="Yes 71 percent, Mixed 29 percent">
+        <span style="width:71%;background:var(--emerald-600)">Yes 71%</span>
+        <span style="width:29%;background:var(--amber-600)">Mixed 29%</span>
+      </div>
+      <p class="note">Possibly 0% · No 0% · Consensus reported 0 tier-one studies in either group.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="lit-h">
+    <h2 id="lit-h">Literature matrix</h2>
+    <p class="sub">Analysed full-text studies. Search or filter by method; DOIs open in a new tab.</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search authors, platforms, findings…" aria-label="Search the literature table">
+      <select id="m" aria-label="Filter by method">
+        <option value="">All methods</option>
+        <option value="Design science">Design science / prototype</option>
+        <option value="Case study">Case study</option>
+        <option value="Experimental">Experimental</option>
+      </select>
+    </div>
+    <div class="table-wrap card" style="padding:0">
+      <table id="lit">
+        <thead><tr><th>Author (Year)</th><th>Method</th><th>Platform / approach</th><th>ERP / enterprise integration aspect</th><th>Key finding</th><th>DOI</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="empty">No studies match your search.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="syn-h" class="synth">
+    <h2 id="syn-h">Synthesis</h2>
+    <div class="card"><p>Reviewed studies concur that low-code platforms expedite enterprise development; however, they diverge on the ease of integration with ERP systems. Design studies indicate seamless integration: Fang (2025) reported a 40% increase in deployment efficiency using ERP templates and smart connectors. Banka et al. (2026) connected an explainable AI service to SAP CAP and Fiori interfaces, achieving latencies below 60 ms. Additionally, Peinl and Perak (2019) facilitated MES-ERP data exchange using BPMN, DMN, and a graphical mapper without custom code. Field evidence, however, is more cautious. Peças et al. (2026) reduced supplier email preparation time from 12-15 minutes to 2-3 minutes, yet the lack of direct SAP integration necessitated manual data bridging. Elshan and van den Hooff (2026) demonstrated that decentralized development can lead to architectural drift and role ambiguity. In summary, while low-code ERP integration is technically achievable, its organizational sustainability is contingent upon governance and native ERP connectivity.</p></div>
+
+    <h2 style="margin-top:28px">Research gaps</h2>
+    <div class="gaps">
+      <div class="card gap"><div class="tag">Technical integration</div><h4>1. Native ERP connectivity at scale</h4><p>Low-code solutions often operate outside the core ERP, forcing manual data bridging; architectures for direct ERP integration and high-load (asynchronous) operation remain untested.</p><div class="src">Peças et al. (2026); Banka et al. (2026); Peinl &amp; Perak (2019)</div></div>
+      <div class="card gap"><div class="tag">Governance</div><h4>2. Governing AI-augmented low-code development</h4><p>Governance portfolios must extend to generative-AI and agentic development, zero-trust security and auditability of citizen-built ERP extensions.</p><div class="src">Elshan &amp; van den Hooff (2026); Fang (2025)</div></div>
+      <div class="card gap"><div class="tag">Empirical evidence</div><h4>3. Quantitative, longitudinal field validation</h4><p>Evidence relies on single cases and prototypes; multi-case, quantitative and longitudinal studies of low-code impact on ERP outcomes are lacking.</p><div class="src">Elshan &amp; van den Hooff (2026); Banka et al. (2026); Peças et al. (2026)</div></div>
+    </div>
+
+    <details class="card">
+      <summary>References (APA 7th)</summary>
+      <ul class="bib">
+        <li>Banka, D., Orosz, T., &amp; Ritzl, A. (2026). Integrating explainable AI into model-driven and low-code enterprise applications. <em>Acta Technica Jaurinensis, 19</em>(2), 93–102. <a href="https://doi.org/10.14513/actatechjaur.00929" target="_blank" rel="noopener">https://doi.org/10.14513/actatechjaur.00929</a></li>
+        <li>Elshan, E., &amp; van den Hooff, B. (2026). Lost in decentralization? Governing emerging technologies within enterprise architecture. <em>Journal of Information Technology, 41</em>(3), 250–273. <a href="https://doi.org/10.1177/02683962261465434" target="_blank" rel="noopener">https://doi.org/10.1177/02683962261465434</a></li>
+        <li>Fang, Z. (2025). Microservice-driven modular low-code platform for accelerating SME digital transformation. In <em>Proceedings of the 2025 International Conference on Economic Management and Big Data Application (ICEMBDA 2025)</em> (pp. 894–898). ACM. <a href="https://doi.org/10.1145/3770177.3770324" target="_blank" rel="noopener">https://doi.org/10.1145/3770177.3770324</a></li>
+        <li>Peças, P., Pires, D., &amp; Jorge, D. (2026). Improving efficiency and effectiveness in industrial support business processes through low-code conversational AI: Evidence from a workflow-embedded case study. <em>International Journal of Mathematical, Engineering and Management Sciences, 11</em>(4), 1512–1534. <a href="https://doi.org/10.33889/IJMEMS.2026.11.4.062" target="_blank" rel="noopener">https://doi.org/10.33889/IJMEMS.2026.11.4.062</a></li>
+        <li>Peinl, R., &amp; Perak, O. (2019). BPMN and DMN for easy customizing of manufacturing execution systems. In <em>Business Process Management Workshops (BPM 2019)</em> (Lecture Notes in Business Information Processing, Vol. 362, pp. 441–452). Springer. <a href="https://doi.org/10.1007/978-3-030-37453-2_36" target="_blank" rel="noopener">https://doi.org/10.1007/978-3-030-37453-2_36</a></li>
+      </ul>
+    </details>
+  </section>
+
+</main>
+
+<footer>Built from Zotero, Elicit, Consensus, ResearchRabbit, NotebookLM and Paperpal outputs. All studies are verified Zotero records with DOIs.</footer>
+
+<script>
+const papers = [
+  {a:"Banka et al. (2026)", m:"Design science", badge:"b-design", p:"SAP CAP backend, Fiori Elements / SAP Build Apps, external Python XAI microservice", i:"XAI service decoupled from the enterprise runtime; exposed via REST and OData virtual fields without frontend code changes", f:"Mean latency ≈58 ms (/predict) and ≈5.6 ms (/explain); explanations rendered directly in low-code UIs", d:"10.14513/actatechjaur.00929"},
+  {a:"Elshan & van den Hooff (2026)", m:"Case study", badge:"b-case", p:"Low-code development platforms (primarily Mendix)", i:"High integration complexity across core systems; governance portfolios with API guardrails and risk-tiered release checks", f:"3 governance challenges, 5 mechanisms; one firm cut its Mendix share of new apps from ~70% to 40% due to licensing costs (3 cases, 27 interviews)", d:"10.1177/02683962261465434"},
+  {a:"Fang (2025)", m:"Experimental", badge:"b-exp", p:"Microservice-driven modular low-code platform (MDMLCP) with AutoML", i:"Built-in CRM/ERP/supply-chain templates and smart connectors with multi-tenant data isolation", f:"+40% deployment efficiency and +35% service stability; benchmarked against OutSystems and Mendix", d:"10.1145/3770177.3770324"},
+  {a:"Peças et al. (2026)", m:"Case study", badge:"b-case", p:"Low-code conversational AI (Copilot Studio, Power Automate) — ManuBot & MailBot", i:"No direct SAP/ERP integration; data bridged manually via Excel and Outlook", f:"Supplier email preparation cut from 12–15 to 2–3 min; maintenance data retrieval time reduced by ~50%", d:"10.33889/IJMEMS.2026.11.4.062"},
+  {a:"Peinl & Perak (2019)", m:"Design science", badge:"b-design", p:"HiCuMES: BPMN 2.0 (Camunda) and DMN decision tables", i:"Graphical data mapper for ERP (REST/web services) and machine (OPC-UA) data exchange", f:"Zero/low-code MES customization demonstrated across 5 heterogeneous manufacturing companies", d:"10.1007/978-3-030-37453-2_36"}
+];
+const tbody=document.querySelector("#lit tbody"), q=document.getElementById("q"), msel=document.getElementById("m"), empty=document.getElementById("empty");
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  const term=q.value.trim().toLowerCase(), mv=msel.value;
+  const rows=papers.filter(p=>(!mv||p.m===mv)&&(!term||Object.values(p).join(" ").toLowerCase().includes(term)));
+  tbody.innerHTML=rows.map(p=>`<tr><td><strong>${esc(p.a)}</strong></td><td><span class="badge ${p.badge}">${esc(p.m)}</span></td><td>${esc(p.p)}</td><td>${esc(p.i)}</td><td>${esc(p.f)}</td><td class="doi"><a href="https://doi.org/${p.d}" target="_blank" rel="noopener">${p.d}</a></td></tr>`).join("");
+  empty.style.display=rows.length?"none":"block";
+}
+q.addEventListener("input",render); msel.addEventListener("change",render); render();
+
+Chart.defaults.font.family='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+Chart.defaults.color='#334155';
+new Chart(document.getElementById("yearChart"),{type:"bar",
+  data:{labels:["2018","2019","2021","2022","2023","2024","2025","2026","2027"],datasets:[{label:"Records",data:[1,1,2,3,4,7,18,18,3],backgroundColor:"#4f46e5",borderRadius:4}]},
+  options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0},grid:{color:"#e2e8f0"}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById("methodChart"),{type:"doughnut",
+  data:{labels:["Design science / prototype","Case study","Experimental"],datasets:[{data:[2,2,1],backgroundColor:["#4f46e5","#059669","#d97706"],borderColor:"#fff",borderWidth:2}]},
+  options:{maintainAspectRatio:false,cutout:"58%",plugins:{legend:{position:"bottom"}}}});
+new Chart(document.getElementById("funnelChart"),{type:"bar",
+  data:{labels:["Identified","Deduplicated","Screened","Eligible","Full text analysed"],datasets:[{data:[72,57,47,14,5],backgroundColor:["#312e81","#4338ca","#4f46e5","#6366f1","#059669"],borderRadius:4}]},
+  options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:"#e2e8f0"}},y:{grid:{display:false}}}}});
+</script>
+</body>
+</html>
